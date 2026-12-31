@@ -1,27 +1,27 @@
 # Arsany Milad
 
-> Senior fullstack engineer in Alexandria, Egypt, with about 4 years in software. I build products end to end, from the database to the demo: TypeScript, Node.js and NestJS, React and React Native, PostgreSQL, Retool, Databricks and AWS. At Stackdrop I am embedded with Wayve as Retool engineer and product owner for the Fleet Systems & Insights tools, used across the UK, US, Germany and Japan: I lead discovery, requirements and demos, and build the tools myself, in weeks. I also founded Dentica, an Arabic-first dental practice management platform now in closed beta.
+> Senior Full-Stack Engineer in Alexandria, Egypt (Remote, EET) with 4 years building web apps, mobile apps, REST APIs and data pipelines in TypeScript, Node.js, NestJS, React, React Native, Angular and PostgreSQL. At Stackdrop I am embedded with Wayve (autonomous vehicles) as primary engineer and product owner on 5+ production internal apps used by 70+ people across the UK, US, Germany and Japan. I also founded Dentica (Arabic-first dental practice management, in closed beta) and built Karouz (live Arabic-first education platform on mobile and web).
 
 - Location: Alexandria, Egypt
-- Role: Senior Fullstack Engineer
+- Role: Senior Full-Stack Engineer
 - Education: Bachelor of Computer Science, Faculty of Computers and Data Science, Alexandria University (2019 to 2023)
-- Skills: TypeScript, Node.js, NestJS, React, React Native, Expo, Angular, Python (FastAPI), Retool, PostgreSQL, Prisma, Supabase, MySQL, Databricks, Lakebase, Kafka, AWS, Azure, Docker, GitHub Actions, Model Context Protocol (MCP), Claude Code, RAG pipelines, Discovery and requirements, Product ownership
+- Skills: TypeScript, JavaScript, SQL, Python (FastAPI), React, Angular, React Native, Expo, Node.js, NestJS, Express.js, REST APIs, PostgreSQL, MySQL, Supabase, Prisma, Databricks, Lakebase, Kafka, ETL pipelines, Retool, HiBob, ConnectTeam, incident.io, Slack, AWS (S3, Cognito), Azure, DigitalOcean, Cloudflare Pages & R2, Docker, GitHub Actions, EAS Build, Vitest, Jest, Playwright, k6, Claude API, Claude Code, DeepSeek, RAG pipelines, Model Context Protocol (MCP), Discovery and requirements, Product ownership, Mentoring
 - LinkedIn: https://www.linkedin.com/in/arsany-milad
 - GitHub: https://github.com/arsanylabs
 
 ## Experience
 
-### Senior Software Engineer, Stackdrop (Apr 2024 – present)
+### Senior Full-Stack Engineer, Stackdrop (Apr 2024 – present)
 
-Remote-first software house headquartered in Athens. I work as a contractor across several client projects at once. The headline engagement is Wayve, where I am embedded with Fleet Operations as Retool engineer and product owner for the Fleet Systems & Insights portfolio, used across the UK, US, Germany and Japan. Primary engineer on 5+ production apps, on a Retool platform used by 70+ people. Alongside it, I build Hub Rural's compliance and CRM platform.
+Remote-first software house headquartered in Athens. I work as a contractor across several client projects at once. The headline engagement is Wayve (autonomous vehicles), where I am embedded with Fleet Operations as primary engineer and product owner on a portfolio of 5+ production apps for data labeling, safety and fleet operations — built with React, TypeScript, Retool, Databricks and PostgreSQL (Lakebase), used by 70+ people across the UK, US, Germany and Japan, double the start of the year. Alongside it, I build Hub Rural's compliance and CRM platform.
 
-- **Product Owner** (for Wayve): Not just tickets in, code out. Embedded with Wayve's Fleet Operations as product owner and builder. Understand the problem and the people who have it. Ask about the data, the owners, the permissions and the edge cases before they turn into production problems. I lead discovery, requirements and demos, and I am on every client call. Wireframes and prototypes to get everyone aligned. Build it, then launch it, train people on it, and support it live. Across Fleet Ops, Safety, QA and regional leadership, in four countries and their time zones. A junior engineer joined for about three months; I mentored them on Retool, UI and UX, and talking to clients. My tools were cited in the business case for a 24-month Retool extension. It was approved.
-- **Shift Utilization Dashboard** (for Wayve): Shift monitoring used to live in Grafana, Slack, spreadsheets and vehicle-level views. Now it lives in one place. I designed it, validated it with the shift leads, and built it. From mockups to a pilot in 27 days. React and TypeScript, on Databricks and Lakebase. The old numbers drifted three to nine points apart. Now they reconcile to within about a point. A timeline of every shift, with gaps classified live and reviewed right there on the timeline. Gap review is auditable: suggested reasons, and a full change history. When a data-drift bug orphaned hundreds of classified gaps, I found it and repaired them. Vehicle detail. VSO tracking. Your region picked for you. Error monitoring that pings Slack before users do. 216 tests behind it. Rolled out on a fixed date in Japan, Germany, the UK and the US, with me live in Slack, shipping fixes and feature requests. It replaced Grafana as fleet ops' main tool for utilisation. 30+ shift leads, regional leads and field engineers. 30,000+ gaps classified. 600+ reports published. Then extended for regional leadership with Ops Analytics: the same single definition of utilisation, with clear lines on who sees what.
-- **Annotations Manager** (for Wayve): Annotation campaigns used to be tracked in Excel. Now managers do it in one app. Build a campaign from saved filters, and assign it to a team. Assign in bulk. Reassign. Track the status. Data syncs on its own. A tested prototype in 15 days. Production use in 29. 18 annotators on 14 active campaigns. 30,000+ runs managed. I took it to production, set up the users, and became the first point of contact for it.
-- **Annotations Queue** (for Wayve): A focused queue for each annotator. Ask for work, and it is assigned automatically. Conflict guards, so nothing is ever assigned twice. Work arrives in priority order, so nobody cherry-picks the easy ones. Comments on every disengagement. At local midnight in each geography, the day is swept and flushed. US, UK, Japan, Germany.
-- **Annotations Reporting** (for Wayve): Not stopping at the first version. Databricks syncs into Lakebase. Annotation data moves back into Delta, with daily incremental reporting pipelines. Reporting and QA built on top. I introduced Lakebase to the team, to replace analytics databases misused for transactional work.
-- **Not the Annotators** (for Wayve): I built the platform to capture everything: assignment logic, comments, blocks and notes. So there was a year of turnaround data to read. The completion rate looked low. It was not slow annotators. It was missing tagging. So the team moved to the measure that holds up.
-- **Safety-Critical Interventions** (for Wayve): Safety numbers at the top. Click one, and you are in the individual intervention log. Click again, and you are watching the AV video, right there. By vehicle. By time bucket. In every time zone. Exportable. Shipped soon after I joined. Then vehicle safety operator metrics, co-delivered with operational excellence, the people team and the shift leads.
+- **Product Owner** (for Wayve): Not just tickets in, code out. Embedded with Wayve's Fleet Operations as product owner and builder. Understand the problem and the people who have it. Ask about the data, the owners, the permissions and the edge cases before they turn into production problems. I lead discovery, requirements and demos, and I am on every client call. Wireframes and prototypes to get everyone aligned. Build it, then launch it, train people on it, and support it live. Across Fleet Ops, Safety, QA and regional leadership, in four countries and their time zones. A junior engineer joined for three months; I mentored them on Retool, UI and UX, and talking to clients. My tools were cited in the approved business case for a 24-month platform extension and supported the renewal of the engagement.
+- **Shift Utilization Dashboard** (for Wayve): Shift monitoring used to live in Grafana, Slack, spreadsheets and vehicle-level views. Now it lives in one place. I designed it, validated it with the shift leads, and built it. From mockups to a pilot in 27 days. React and TypeScript, on Databricks and Lakebase. The old numbers drifted three to nine points apart. Now they reconcile to within about a point. A timeline of every shift, with gaps classified live and reviewed right there on the timeline. Gap review is auditable: automated reason suggestions, and a full change history. When a data-drift offloading bug orphaned hundreds of classified records, I found it and repaired them. Vehicle detail. VSO tracking. Your region picked for you. Error monitoring that pings Slack before users do. 216 tests behind it. Rolled out company-wide across Japan, Germany, the UK and the US, with me live in Slack, shipping fixes and feature requests. It replaced Grafana as fleet ops' main tool for utilisation. 30+ shift leads, regional leads and field engineers. 30,000+ gaps classified. 600+ reports published. Then extended for regional leadership with Ops Analytics: the same single definition of utilisation, with clear lines on who sees what.
+- **Annotations Manager** (for Wayve): Annotation campaigns used to be tracked in Excel. Now managers do it in one app. Build a campaign from saved filters, and assign it to a team. Assign in bulk. Reassign. Track the status. Data syncs on its own. A tested prototype in 15 days. Production use in 29. 18 annotators on 14 active campaigns. 30,000+ runs annotated. I took it to production, set up the users, and became the first point of contact for it.
+- **Annotations Queue** (for Wayve): A focused queue for each annotator. Ask for work, and it is assigned automatically. Concurrency guards, so nothing is ever assigned twice. Work arrives in priority order, so nobody cherry-picks the easy ones. Comments on every disengagement. At local midnight in each geography, the day is swept and flushed. US, UK, Japan, Germany.
+- **Annotations Reporting** (for Wayve): Not stopping at the first version. Databricks syncs into Lakebase. Annotation data moves back into Delta, with daily incremental ETL pipelines for reporting. Reporting and QA built on top. I introduced Lakebase (PostgreSQL) to the team, for transactional workloads that had been running on analytics databases.
+- **Not the Annotators** (for Wayve): I designed the platform's data model to capture everything: assignments, comments, blocks and notes. So there was a year of turnaround data to read. The completion rate looked low. It was not slow annotators. It was missing tagging. So the team moved to a reliable metric.
+- **Safety-Critical Interventions** (for Wayve): Safety numbers at the top. Click one, and you are in the individual intervention log. Click again, and you are watching the embedded AV video, right there. By vehicle. By time bucket. Multi-timezone support. Exportable. Shipped soon after I joined. Then vehicle safety operator (VSO) metrics, co-delivered with operational excellence, the people team and the shift leads.
 - **Escalations, Routed** (for Wayve): About 350 escalation requests a week. Roughly 50 Slack posts a day, written by hand. Now they are automated. And incident.io syncs with ConnectTeam, so an incident reaches the people on shift, not everyone.
 - **Compliance & CRM Platform** (for Hub Rural): A compliance and CRM platform for Hub Rural, a UK land agency. Retool on Postgres. AML compliance checks. A workflow engine for jobs and actions. S3 for the documents.
 - **Signed, Sent, Tracked** (for Hub Rural): Agreements go out through DocuSign. Signer status comes back on its own. When the wrong agreement was going out, I traced it to the root and fixed it, so every envelope and every status lands on the right agreement.
@@ -37,9 +37,9 @@ Remote-first software house headquartered in Athens. I work as a contractor acro
 
 ### Software Engineer, Spare (Sep 2022 – Mar 2024)
 
-Spare, Schools Made Smarter. My first job, before Stackdrop: building features end to end, from the MySQL schema through the Node.js APIs to the Angular front end.
+Spare, Schools Made Smarter. My first job, before Stackdrop: building features end to end, from the MySQL schema through the Node.js REST APIs to the Angular front end.
 
-- **End to End**: Features, end to end. The MySQL schema. The Node.js APIs. The tests. The Angular components.
+- **End to End**: Features, end to end. The MySQL schema. The Node.js REST APIs. The automated tests. The Angular components.
 - **The Big Deal**: The work that helped close one of the company's largest client deals.
 - **Seeders, Biome and Husky**: Database seeders, and the flaky tests went away. Biome and Husky, so linting and formatting are the same for everyone, before every commit.
 
@@ -47,22 +47,36 @@ Spare, Schools Made Smarter. My first job, before Stackdrop: building features e
 
 ### Dentica (Closed beta)
 
-Dental practice management for Egypt, for solo doctors and clinics, on web and mobile. Arabic-first, with a dental chart drawn as real teeth. I founded it and built it, and it is now in closed beta.
+Dental practice management for Egypt, for solo doctors and multi-branch clinics, on web and mobile. Arabic-first, with a dental chart drawn as real teeth, versioned billing, payer contracts and a consent ledger. I founded it and built it, and it is now in closed beta.
 
-Stack: NestJS, Prisma, Postgres (Supabase), Better Auth, Expo, TanStack Query, Turborepo
+Stack: TypeScript, NestJS, Prisma, Postgres (Supabase), Better Auth, React (Vite), Expo, TanStack Query, Turborepo
 
 - **Dentica Web**: Dentica Web is the practice management platform in the browser. Built for solo doctors and for clinics in Egypt. One product for the doctor working alone and for the clinic with a team.
 - **A Chart That Looks Like Teeth**: A full adult dental chart, drawn as real teeth, not boxes and letters. Conditions are painted on the exact tooth and the exact surface. Caries, fillings, crowns, implants, root canals, missing teeth. Fourteen conditions, each with its own colour and a three-letter mark, so colour is never the only signal. A 3D jaw view beside the 2D chart. And the chart is append-only: remove a condition and it stays in the history. Nothing clinical is ever destroyed.
+- **Versioned Billing & Contracts**: Invoices move from draft to issued as versioned revisions. Once a payment lands, corrections are locked to credit notes. Procedure reservations make sure nothing is billed twice. Payer contracts split each line between the patient and the insurer, company or syndicate. Yearly caps track by the calendar year of the visit, with pre-approval gates, lump-sum contract payments and streamed Excel exports. Plus each doctor's agreed cut recorded per clinic.
 - **Arabic First**: Arabic first, not Arabic also. English, Modern Standard Arabic, and Egyptian Arabic as its own language. The whole interface flips right to left. Priced in EGP, scheduled on Cairo time.
-- **Everyone Sees Their Job**: Granular permissions, grouped into six plain-English bundles. Front desk, clinical, diagnosis and prescribing, billing, treatments, and more. Each one can be scoped to a single branch. A receptionist can run the front desk at one branch and see nothing at another. Every permission is written for the person ticking the box.
-- **WhatsApp**: In Egypt, patients live on WhatsApp. The server queues the appointment reminders. Staff send them from their own WhatsApp, in one click. No consent, no message.
-- **Day One**: No clinic should start from an empty database. Every new account begins with a curated treatment library. Then makes the price list its own.
-- **41 Tables**: Underneath it all, a 41-table data model. Soft deletes, so nothing a clinic records is lost by accident. Append-only history, so every change can be traced.
-- **The API**: The API is NestJS. Prisma talks to Postgres. Postgres lives on Supabase.
-- **Sign In**: Who gets in, and as whom. Sign-in runs on Better Auth.
-- **One Repo**: Web, mobile and the API. One Turborepo holds them all.
-- **Tested at Every Layer**: Unit tests with Vitest, for the logic on its own. API end-to-end tests that run against a real Postgres, not mocks. They cover sign-in, roles and permissions, patients, appointments, charting, invoices and payments. Even two people accepting the same invitation at once. Playwright drives the web app in a real browser: onboarding, sessions, invoices, WhatsApp, every language and accessibility. Jest for the mobile screens. And k6 load tests: baseline, stress, a full user journey, and a breakpoint run to find where it falls over, watched live in Grafana.
-- **Dentica Lite**: Dentica Lite is the mobile app. Built with Expo, on iOS and Android. Same platform, same API, different access. It covers the day in the chair and at the front desk: the schedule, patients, charting, invoices and payments. What each person can do follows their permissions, never their job title. The heavy admin stays on the web.
+- **Everyone Sees Their Job**: Granular permissions, grouped into six plain-English bundles. Front desk, clinical, diagnosis and prescribing, billing, treatments, and administration. Each one can be scoped to a single branch. A receptionist can run the front desk at one branch and see nothing at another. Every permission is written for the person ticking the box.
+- **WhatsApp & Consent**: In Egypt, patients live on WhatsApp. The server queues the appointment reminders and alerts staff via push. Staff send them from their own WhatsApp, in one click. Patient consent is an append-only ledger. Withdraw consent, and WhatsApp handoffs and photo uploads stop at the API.
+- **Day One**: No clinic should start from an empty database. Every new account begins with a curated, translated treatment library. Copied at bootstrap, then made its own.
+- **71 Tables**: Underneath it all, a 71-table multi-tenant data model. Tenancy, patients, catalog, clinical, billing, contracts and WhatsApp. Soft-delete tombstones everywhere, so nothing a clinic records is lost by accident. Append-only history on charts, invoices and consent, so every change can be traced.
+- **The API**: The API is NestJS. Prisma talks to Postgres. Postgres and attachment storage live on Supabase.
+- **Sign In**: Who gets in, and as whom. Sign-in runs on Better Auth inside the API, cleanly separated from domain accounts and roles.
+- **One Repo**: Web, mobile, the API, shared types and load tests. One Turborepo holds them all.
+- **Tested at Every Layer**: 180 test files across every layer. Unit tests with Vitest, for the logic on its own. API end-to-end tests that run against a real Postgres, not mocks. They cover sign-in, roles and permissions, patients, appointments, charting, invoices, contracts and payments. Even two people accepting the same invitation at once. Playwright drives the web app in a real browser: onboarding, sessions, invoices, WhatsApp, every language and accessibility. Jest for the mobile screens. And k6 load tests: baseline, stress, a full user journey, and a breakpoint run to find where it falls over, watched live in Grafana.
+- **Dentica Lite**: Dentica Lite is the mobile app. Built with Expo, for iOS and Android, with Google Play release config ready. Same platform, same API, access shaped by permissions. Arabic translation and full right-to-left layouts across the main screens. Real tooth odontogram art matching the web, with a full-screen chart view. It covers the day in the chair and at the front desk: the schedule, patients, charting, invoices and payments. The heavy admin stays on the web.
+
+### Karouz (Live)
+
+An Arabic-first, right-to-left platform for a charity education program, serving hundreds of students and about 20 managing staff across iOS, Android and web. Taken from stakeholder discovery through launch: cohorts, terms, lectures, attendance, homework, challenges, exams and weighted grading.
+
+Stack: TypeScript, Expo (React Native & Web), TanStack Query, Supabase (Postgres, RLS, Edge Functions), Cloudflare R2 & Pages, Sentry
+
+- **Karouz**: About 20 admins run a charity education program for hundreds of students. I sat with them, turned how they run it into requirements and a design direction, and built the platform end to end. Arabic and right-to-left first, built for phones in live sessions, shipping to iOS, Android and Cloudflare Pages from one Expo codebase. Cohorts, terms, subjects, sections, lectures, attendance, homework, challenges and exams, all in one place.
+- **Exams & Makeup Windows**: An exam engine written in SQL. Timed open and close windows, with access codes. Staff import question sheets straight from Excel. Missed an exam? Makeup windows open after results are published, and answer keys stay hidden until the last makeup closes.
+- **Attendance & Term Score**: Every night at Cairo midnight, pg_cron marks unmarked trainees absent. Present is 100, late is 80, excused is 100 with a required note. Term scores combine attendance, monthly exams, finals and assignments with bonus points. The live score card counts only measured parts and released exams, so nobody sees a misleading grade mid-term.
+- **Four Roles, Enforced in SQL**: Four staff roles: admin, manager, leader and servant. Permissions live in PostgreSQL row-level security, not just hidden buttons. Whole-cohort leaders see the cohort; section leaders see only their section. Every write by anyone lands in an audit log, readable by admins only.
+- **R2, Pages & Sentry**: Files live in Cloudflare R2, uploaded and previewed in-app through signed URLs from Supabase Edge Functions. Every push to main runs checks, uploads source maps to Sentry, and deploys the web build to Cloudflare Pages.
+- **130 Test Files**: 130 test files behind it, across 46 database migrations. Real PostgreSQL migration, RLS and concurrency race suites in disposable containers. Synthetic migration rehearsals before touching production. Playwright browser end-to-end tests against a fresh local Supabase stack. And Deno integration tests for every edge function, gated at 80% coverage.
 
 ### Viorette (Venture)
 
@@ -79,9 +93,9 @@ Stack: WooCommerce, then Shopify, with Bosta for delivery
 
 ### Retool Bridge (Project)
 
-Open source. Runs Retool Apps-as-Code React apps on your own machine, driven over MCP, with each session isolated in its own git worktree and read-only by default.
+Open source. Runs Retool Apps-as-Code React apps locally against live Retool resources through the Retool MCP server, with each session isolated in its own git worktree and read-only by default.
 
-- **Retool Bridge**: Retool Apps-as-Code, running on your own machine. React apps, driven over MCP. Open source, built at Stackdrop. Around 90 tests behind it. Every session gets its own git worktree. Experiments never touch your checkout. Read-only by default. Nothing writes back to Retool unless you allow it.
+- **Retool Bridge**: Retool Apps-as-Code, running on your own machine. React apps wired to live Retool resources over the Retool MCP server. Open source, built at Stackdrop. Around 90 tests behind it. Every session gets its own git worktree. Experiments never touch your checkout. Read-only by default. Nothing writes back to Retool unless you allow it.
 
 ### Marathon Navigator (Live)
 
@@ -90,12 +104,6 @@ A live mobile app for a charity's multi-team youth competitions: a live leaderbo
 Stack: React Native, Expo, Supabase
 
 - **Marathon Navigator**: A live app for a charity's youth competitions. Many teams, one live leaderboard. Only the right roles can enter scores. Attendance by QR code, buffered offline until the signal comes back. And tournaments. React Native and Expo on the phone. Supabase behind it. English and Arabic. Full right-to-left layouts.
-
-### Karouz (In progress)
-
-In progress. I am working with about 20 managing admins of a charity program to turn how they run it into requirements and a design direction, ahead of launching a testing platform for hundreds of children.
-
-- **Karouz**: About 20 admins run a charity program. I sit with them and turn how they run it into requirements and a design direction. Next: a testing platform for hundreds of children.
 
 ### Knowledge Hub (Project)
 

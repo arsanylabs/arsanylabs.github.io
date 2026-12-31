@@ -1,9 +1,10 @@
 /* Generates the crawlable side of the site from public/data.js:
-   the plain résumé page, llms.txt, llms-full.txt, sitemap.xml, robots.txt,
+   the résumé page, Markdown and PDF, llms.txt, llms-full.txt, sitemap.xml, robots.txt,
    and the JSON-LD block in index.html. Run before every deploy (npm run deploy does). */
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { writeResume } from './resume-pdf.mjs';
 import vm from 'node:vm';
 
 const root = fileURLToPath(new URL('../public/', import.meta.url));
@@ -14,13 +15,23 @@ const { companies, releases } = ctx.window.SITE;
 const BASE = 'https://portfolio.arsanylabs.workers.dev';
 const PERSON = {
   name: 'Arsany Milad',
-  title: 'Senior Fullstack Engineer',
+  title: 'Senior Full-Stack Engineer',
   city: 'Alexandria, Egypt',
   linkedin: 'https://www.linkedin.com/in/arsany-milad',
   github: 'https://github.com/arsanylabs',
   education: 'Bachelor of Computer Science, Faculty of Computers and Data Science, Alexandria University (2019 to 2023)',
-  summary: 'Senior fullstack engineer in Alexandria, Egypt, with about 4 years in software. I build products end to end, from the database to the demo: TypeScript, Node.js and NestJS, React and React Native, PostgreSQL, Retool, Databricks and AWS. At Stackdrop I am embedded with Wayve as Retool engineer and product owner for the Fleet Systems & Insights tools, used across the UK, US, Germany and Japan: I lead discovery, requirements and demos, and build the tools myself, in weeks. I also founded Dentica, an Arabic-first dental practice management platform now in closed beta.',
-  skills: ['TypeScript', 'Node.js', 'NestJS', 'React', 'React Native', 'Expo', 'Angular', 'Python (FastAPI)', 'Retool', 'PostgreSQL', 'Prisma', 'Supabase', 'MySQL', 'Databricks', 'Lakebase', 'Kafka', 'AWS', 'Azure', 'Docker', 'GitHub Actions', 'Model Context Protocol (MCP)', 'Claude Code', 'RAG pipelines', 'Discovery and requirements', 'Product ownership']
+  summary: 'Senior Full-Stack Engineer in Alexandria, Egypt (Remote, EET) with 4 years building web apps, mobile apps, REST APIs and data pipelines in TypeScript, Node.js, NestJS, React, React Native, Angular and PostgreSQL. At Stackdrop I am embedded with Wayve (autonomous vehicles) as primary engineer and product owner on 5+ production internal apps used by 70+ people across the UK, US, Germany and Japan. I also founded Dentica (Arabic-first dental practice management, in closed beta) and built Karouz (live Arabic-first education platform on mobile and web).',
+  skills: [
+    'TypeScript', 'JavaScript', 'SQL', 'Python (FastAPI)',
+    'React', 'Angular', 'React Native', 'Expo',
+    'Node.js', 'NestJS', 'Express.js', 'REST APIs',
+    'PostgreSQL', 'MySQL', 'Supabase', 'Prisma', 'Databricks', 'Lakebase', 'Kafka', 'ETL pipelines',
+    'Retool', 'HiBob', 'ConnectTeam', 'incident.io', 'Slack',
+    'AWS (S3, Cognito)', 'Azure', 'DigitalOcean', 'Cloudflare Pages & R2', 'Docker', 'GitHub Actions', 'EAS Build',
+    'Vitest', 'Jest', 'Playwright', 'k6',
+    'Claude API', 'Claude Code', 'DeepSeek', 'RAG pipelines', 'Model Context Protocol (MCP)',
+    'Discovery and requirements', 'Product ownership', 'Mentoring'
+  ]
 };
 const today = new Date().toISOString().slice(0, 10);
 
@@ -34,19 +45,46 @@ const experience = releases.filter(r => r.kind === 'collab');
 const projects = releases.filter(r => r.kind !== 'collab');
 
 /* ---------- résumé page ---------- */
-const section = (r, isJob) => {
-  const role = credit(r, 'Role');
-  const dates = isJob ? (credit(r, 'Dates') || r.year) : (credit(r, 'Status') || r.year);
-  const head = isJob ? `${esc(role)}, ${esc(companies[r.with].name)}` : `${esc(r.title)}${role ? ` <span class="k">${esc(role)}</span>` : ''}`;
-  const items = r.tracks.map(t =>
-    `<li><h4>${esc(t.title)}${feat(t) && feat(t) !== r.title ? ` <span class="k">for ${esc(feat(t))}</span>` : ''}</h4><p>${esc(text(t))}</p></li>`).join('\n');
-  return `<article id="${esc(r.id)}">
-<h3>${head}</h3>
-<p class="meta">${[isJob ? null : KIND[r.kind], dates, credit(r, 'Stack')].filter(Boolean).map(esc).join(' · ')}</p>
-<p>${esc(r.blurb)}</p>
-<ul>${items}</ul>
-<p class="more"><a href="/#${esc(r.id)}">Open ${esc(r.title)} in the player</a></p>
-</article>`;
+// December 2026 CV, supplemented by current project statuses from the portfolio.
+const cv = JSON.parse(readFileSync(new URL('./resume.json', import.meta.url), 'utf8'));
+const contacts = [
+  [cv.email, 'mailto:' + cv.email],
+  [cv.phone, 'tel:' + cv.phone.replaceAll(' ', '')],
+  ['github.com/arsanylabs', PERSON.github],
+  ['linkedin.com/in/arsany-milad', PERSON.linkedin]
+];
+const roleLine = id => {
+  const job = experience.find(r => r.id === id);
+  return [credit(job, 'Role'), companies[id].name, credit(job, 'Dates'), 'Remote'].join(' · ');
+};
+const selected = ['dentica', 'karouz', 'marathon-navigator', 'retool-bridge'].map(id => {
+  const project = projects.find(r => r.id === id);
+  return [project.title, cv.projects[id]];
+});
+const blocks = [
+  ['heading', 'Summary'],
+  ['body', cv.summary],
+  ['heading', 'Experience'],
+  ['job', roleLine('stackdrop')],
+  ['point', 'Wayve · Autonomous vehicles', cv.wayve],
+  ...cv.achievements.map(pair => ['point', ...pair]),
+  ['page'],
+  ['point', 'Earlier Stackdrop projects', cv.earlier],
+  ['job', roleLine('spare')],
+  ...cv.spare.map(value => ['body', value]),
+  ['heading', 'Projects'],
+  ...selected.map(pair => ['point', ...pair]),
+  ['heading', 'Skills'],
+  ...cv.skills.map(pair => ['skill', ...pair]),
+  ['heading', 'Education'],
+  ['body', cv.education]
+];
+const renderBlock = ([type, label, value]) => {
+  if (type === 'page') return '';
+  if (type === 'heading') return '<h2>' + esc(label) + '</h2>';
+  if (type === 'job') return '<h3>' + esc(label) + '</h3>';
+  if (type === 'body') return '<p>' + esc(label) + '</p>';
+  return '<p class="' + type + '"><strong>' + esc(label) + '</strong> ' + esc(value) + '</p>';
 };
 
 const resume = `<!doctype html>
@@ -55,55 +93,52 @@ const resume = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${PERSON.name} · Résumé · ${PERSON.title}</title>
-<meta name="description" content="${esc(PERSON.summary)}">
+<meta name="description" content="${esc(cv.summary)}">
 <link rel="canonical" href="${BASE}/resume">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="${PERSON.name} · Résumé">
-<meta property="og:description" content="${esc(PERSON.summary)}">
+<meta property="og:description" content="${esc(cv.summary)}">
 <meta property="og:url" content="${BASE}/resume">
 <meta property="og:image" content="${BASE}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<link rel="alternate" type="text/markdown" href="/resume.md">
 <script type="application/ld+json">${JSON.stringify(jsonld('/resume'))}</script>
 <style>
-:root{--bg:#070908;--fg:#e9efeb;--mut:#9fb0a6;--acc:#3fe08a;--line:#1e2a24;color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--bg:#fbfcfb;--fg:#0f1712;--mut:#55665c;--acc:#0f7a43;--line:#dfe7e2;color-scheme:light}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Figtree,system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:44px;line-height:1.05;margin:0 0 6px;font-weight:800}
-h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:48px 0 8px}
-h3{font-size:22px;margin:32px 0 2px}
-h4{font-size:16px;margin:0}
-.k,.meta{color:var(--mut);font-weight:400}
-.meta{margin:0 0 10px;font-size:14px}
-ul{padding:0;list-style:none;display:grid;gap:14px;margin:16px 0}
-li{border-left:2px solid var(--line);padding-left:14px}
-li p{margin:2px 0 0;color:var(--mut)}
-a{color:var(--acc)}
-.top{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px}
-.more{font-size:14px}
+*{box-sizing:border-box}
+body{margin:0;background:#f1ebdb;color:#102333;font:17px/1.55 Arial,sans-serif}
+main,.wrap{width:min(880px,90%);margin:auto}header{background:#102333;color:#fff5e2;padding:22px 0 38px}
+nav,.links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;border-bottom:1px solid #ffffff55;padding-bottom:18px}
+nav,small{font: bold 13px/1.5 monospace}small{color:#ffbf91;text-transform:uppercase;letter-spacing:.1em}
+a{color:inherit;text-underline-offset:4px}a:hover,summary:hover{text-decoration-thickness:2px}
+h1{font-size:clamp(50px,9vw,106px);letter-spacing:-.08em;line-height:1;margin:34px 0 12px}
+.role{font:italic clamp(22px,4vw,32px) Georgia;margin:0 0 22px}
+.download{border-radius:40px;padding:10px 16px;border:1px solid;text-decoration:none;font-size:15px;font-weight:bold}
+.download:first-child{background:#ffbf91;color:#102333;border-color:#ffbf91}
+h2{font:italic 38px Georgia;letter-spacing:-.04em;border-bottom:2px solid;margin:38px 0 14px;padding-bottom:8px}
+h3{font-size:21px;letter-spacing:-.03em;margin:26px 0 12px}
+.point strong{display:block;font-size:19px}.skill strong:after{content:": "}
+.skill{margin:7px 0}main{padding-bottom:52px;overflow-wrap:anywhere}
+.contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px}
+@media(max-width:600px){body{font-size:16px}.links{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:16px 10px}.download{font-size:14px;padding:9px 12px}}
+@media print{nav,.links,.more,details,small{display:none}header,body{background:white;color:black}h2,h3{break-after:avoid}p{break-inside:avoid}}
 </style>
 </head>
 <body>
-<main>
-<header>
+<header><div class="wrap">
+<nav><a href="/">← Portfolio</a><small>Résumé / Alexandria, Egypt</small></nav>
 <h1>${PERSON.name}</h1>
-<p><strong>${PERSON.title}</strong> · ${PERSON.city}</p>
-<p>${esc(PERSON.summary)}</p>
-<p class="top"><a href="${PERSON.linkedin}">LinkedIn</a><a href="${PERSON.github}">GitHub</a><a href="/">Interactive portfolio</a></p>
-</header>
-<h2>Experience</h2>
-${experience.map(r => section(r, true)).join('\n')}
-<h2>Projects</h2>
-${projects.map(r => section(r, false)).join('\n')}
-<h2>Education</h2>
-<p>${PERSON.education}</p>
-<h2>Skills</h2>
-<p>${PERSON.skills.join(', ')}</p>
-<h2>Languages</h2>
-<p>English, Arabic (Egyptian)</p>
+<p class="role">${PERSON.title}</p>
+<div class="links">
+<a class="download" href="/resume.pdf" download="Arsany-Milad-Resume.pdf">PDF ↓ · 2 pages</a>
+<a class="download" href="/resume.md" download="Arsany-Milad-Resume.md">Markdown ↓</a>
+</div>
+<div class="contact">${contacts.map(([label, url]) => `<a href="${esc(url)}">${esc(label)}</a>`).join('')}</div>
+<p>${esc(cv.location)}<br>${esc(cv.specialties)}</p>
+</div></header>
+<main>
+${blocks.map(renderBlock).join('\n')}
 </main>
 </body>
 </html>
@@ -132,9 +167,12 @@ const llmsHead = `# ${PERSON.name}
 writeFileSync(root + 'llms.txt', `${llmsHead}
 ## Pages
 
+- [Formal résumé PDF](${BASE}/resume.pdf)
+- [Markdown résumé](${BASE}/resume.md)
+
 - [Résumé](${BASE}/resume): full work history and projects as plain HTML
 - [Full text](${BASE}/llms-full.txt): everything on the site as Markdown
-- [Interactive portfolio](${BASE}/): the same content as a music-player style site
+- [Interactive portfolio](${BASE}/): Long Play, a scrolling portfolio with six project records
 
 ## Experience
 
@@ -152,6 +190,19 @@ ${experience.map(r => mdRelease(r, true)).join('\n')}
 
 ${projects.map(r => mdRelease(r, false)).join('\n')}`);
 
+const markdown = [
+  '# ' + PERSON.name, PERSON.title + ' · ' + cv.specialties, cv.location,
+  contacts.map(([label, url]) => `[${label}](${url})`).join(' · '),
+  ...blocks.filter(([type]) => type !== 'page').map(([type, label, value]) => {
+    if (type === 'heading') return '## ' + label;
+    if (type === 'job') return '### ' + label;
+    if (type === 'body') return label;
+    return `- **${label}**: ${value}`;
+  })
+].join('\n\n') + '\n';
+writeFileSync(root + 'resume.md', markdown);
+await writeResume(root + 'resume.pdf', PERSON, cv, contacts, blocks);
+
 /* ---------- sitemap / robots ---------- */
 writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -166,6 +217,7 @@ Sitemap: ${BASE}/sitemap.xml
 
 /* ---------- JSON-LD in index.html ---------- */
 function jsonld(path) {
+  const anchors = { stackdrop: 'wayve', spare: 'credits', 'knowledge-hub': 'credits', 'retool-bridge': 'retool', 'marathon-navigator': 'marathon' };
   const person = {
     '@type': 'Person', '@id': BASE + '/#person',
     name: PERSON.name, alternateName: 'Arsany', jobTitle: PERSON.title,
@@ -180,7 +232,7 @@ function jsonld(path) {
   delete person.founder;
   const work = projects.map(r => ({
     '@type': r.kind === 'album' ? 'SoftwareApplication' : 'CreativeWork',
-    name: r.title, description: r.blurb, url: `${BASE}/#${r.id}`,
+    name: r.title, description: r.blurb, url: `${BASE}/#${anchors[r.id] || r.id}`,
     ...(r.kind === 'album' ? { applicationCategory: 'BusinessApplication' } : {}),
     creator: { '@id': BASE + '/#person' }
   }));
@@ -201,4 +253,4 @@ const re = /<!-- seo:jsonld[\s\S]*?<!-- \/seo:jsonld -->/;
 if (!re.test(html)) throw new Error('index.html is missing the <!-- seo:jsonld --> markers');
 writeFileSync(idx, html.replace(re, block));
 
-console.log(`built resume.html, llms.txt, llms-full.txt, sitemap.xml, robots.txt, JSON-LD (${releases.length} releases)`);
+console.log(`built resume.html, resume.md, resume.pdf, llms.txt, llms-full.txt, sitemap.xml, robots.txt, JSON-LD (${releases.length} releases)`);

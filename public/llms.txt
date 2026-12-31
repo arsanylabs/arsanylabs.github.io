@@ -1,30 +1,33 @@
 # Arsany Milad
 
-> Senior fullstack engineer in Alexandria, Egypt, with about 4 years in software. I build products end to end, from the database to the demo: TypeScript, Node.js and NestJS, React and React Native, PostgreSQL, Retool, Databricks and AWS. At Stackdrop I am embedded with Wayve as Retool engineer and product owner for the Fleet Systems & Insights tools, used across the UK, US, Germany and Japan: I lead discovery, requirements and demos, and build the tools myself, in weeks. I also founded Dentica, an Arabic-first dental practice management platform now in closed beta.
+> Senior Full-Stack Engineer in Alexandria, Egypt (Remote, EET) with 4 years building web apps, mobile apps, REST APIs and data pipelines in TypeScript, Node.js, NestJS, React, React Native, Angular and PostgreSQL. At Stackdrop I am embedded with Wayve (autonomous vehicles) as primary engineer and product owner on 5+ production internal apps used by 70+ people across the UK, US, Germany and Japan. I also founded Dentica (Arabic-first dental practice management, in closed beta) and built Karouz (live Arabic-first education platform on mobile and web).
 
 - Location: Alexandria, Egypt
-- Role: Senior Fullstack Engineer
+- Role: Senior Full-Stack Engineer
 - Education: Bachelor of Computer Science, Faculty of Computers and Data Science, Alexandria University (2019 to 2023)
-- Skills: TypeScript, Node.js, NestJS, React, React Native, Expo, Angular, Python (FastAPI), Retool, PostgreSQL, Prisma, Supabase, MySQL, Databricks, Lakebase, Kafka, AWS, Azure, Docker, GitHub Actions, Model Context Protocol (MCP), Claude Code, RAG pipelines, Discovery and requirements, Product ownership
+- Skills: TypeScript, JavaScript, SQL, Python (FastAPI), React, Angular, React Native, Expo, Node.js, NestJS, Express.js, REST APIs, PostgreSQL, MySQL, Supabase, Prisma, Databricks, Lakebase, Kafka, ETL pipelines, Retool, HiBob, ConnectTeam, incident.io, Slack, AWS (S3, Cognito), Azure, DigitalOcean, Cloudflare Pages & R2, Docker, GitHub Actions, EAS Build, Vitest, Jest, Playwright, k6, Claude API, Claude Code, DeepSeek, RAG pipelines, Model Context Protocol (MCP), Discovery and requirements, Product ownership, Mentoring
 - LinkedIn: https://www.linkedin.com/in/arsany-milad
 - GitHub: https://github.com/arsanylabs
 
 ## Pages
 
+- [Formal résumé PDF](https://portfolio.arsanylabs.workers.dev/resume.pdf)
+- [Markdown résumé](https://portfolio.arsanylabs.workers.dev/resume.md)
+
 - [Résumé](https://portfolio.arsanylabs.workers.dev/resume): full work history and projects as plain HTML
 - [Full text](https://portfolio.arsanylabs.workers.dev/llms-full.txt): everything on the site as Markdown
-- [Interactive portfolio](https://portfolio.arsanylabs.workers.dev/): the same content as a music-player style site
+- [Interactive portfolio](https://portfolio.arsanylabs.workers.dev/): Long Play, a scrolling portfolio with six project records
 
 ## Experience
 
-- Senior Software Engineer, Stackdrop (Apr 2024 – present): Remote-first software house headquartered in Athens. I work as a contractor across several client projects at once. The headline engagement is Wayve, where I am embedded with Fleet Operations as Retool engineer and product owner for the Fleet Systems & Insights portfolio, used across the UK, US, Germany and Japan. Primary engineer on 5+ production apps, on a Retool platform used by 70+ people. Alongside it, I build Hub Rural's compliance and CRM platform.
-- Software Engineer, Spare (Sep 2022 – Mar 2024): Spare, Schools Made Smarter. My first job, before Stackdrop: building features end to end, from the MySQL schema through the Node.js APIs to the Angular front end.
+- Senior Full-Stack Engineer, Stackdrop (Apr 2024 – present): Remote-first software house headquartered in Athens. I work as a contractor across several client projects at once. The headline engagement is Wayve (autonomous vehicles), where I am embedded with Fleet Operations as primary engineer and product owner on a portfolio of 5+ production apps for data labeling, safety and fleet operations — built with React, TypeScript, Retool, Databricks and PostgreSQL (Lakebase), used by 70+ people across the UK, US, Germany and Japan, double the start of the year. Alongside it, I build Hub Rural's compliance and CRM platform.
+- Software Engineer, Spare (Sep 2022 – Mar 2024): Spare, Schools Made Smarter. My first job, before Stackdrop: building features end to end, from the MySQL schema through the Node.js REST APIs to the Angular front end.
 
 ## Projects
 
-- Dentica: Dental practice management for Egypt, for solo doctors and clinics, on web and mobile. Arabic-first, with a dental chart drawn as real teeth. I founded it and built it, and it is now in closed beta.
+- Dentica: Dental practice management for Egypt, for solo doctors and multi-branch clinics, on web and mobile. Arabic-first, with a dental chart drawn as real teeth, versioned billing, payer contracts and a consent ledger. I founded it and built it, and it is now in closed beta.
+- Karouz: An Arabic-first, right-to-left platform for a charity education program, serving hundreds of students and about 20 managing staff across iOS, Android and web. Taken from stakeholder discovery through launch: cohorts, terms, lectures, attendance, homework, challenges, exams and weighted grading.
 - Viorette: Sterling silver jewelry for women in Egypt and the MENA region. A year-long side hustle with my cofounder: we did everything together, from the store and the designs to marketing and shipping, and grew it to 300 orders a month at break-even before I exited.
-- Retool Bridge: Open source. Runs Retool Apps-as-Code React apps on your own machine, driven over MCP, with each session isolated in its own git worktree and read-only by default.
+- Retool Bridge: Open source. Runs Retool Apps-as-Code React apps locally against live Retool resources through the Retool MCP server, with each session isolated in its own git worktree and read-only by default.
 - Marathon Navigator: A live mobile app for a charity's multi-team youth competitions: a live leaderboard, role-restricted score entry, QR attendance that works offline, and tournaments. In English and Arabic with full right-to-left support.
-- Karouz: In progress. I am working with about 20 managing admins of a charity program to turn how they run it into requirements and a design direction, ahead of launching a testing platform for hundreds of children.
 - Knowledge Hub: A self-hosted RAG knowledge assistant. Upload your own documents and ask them questions in plain language, answered by a local DeepSeek model. Nothing leaves the machine, so it works fully offline.

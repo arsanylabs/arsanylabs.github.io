@@ -45,8 +45,8 @@ window.SITE = {
     {
       id: 'dentica', kind: 'album', title: 'Dentica', tagline: 'Arabic-first dental practice management, on web and mobile.',
       cover: { mark: 'D', logo: 'logos/dentica.png', logoTile: true, c1: '#4a4044', c2: '#1f1a17', pattern: 'rings' },
-      blurb: 'Dental practice management for Egypt, for solo doctors and clinics, on web and mobile. Arabic-first, with a dental chart drawn as real teeth. I founded it and built it, and it is now in closed beta.',
-      credits: [['Role', 'Founder'], ['Status', 'Closed beta'], ['Stack', 'NestJS, Prisma, Postgres (Supabase), Better Auth, Expo, TanStack Query, Turborepo'], ['Market', 'Egypt']],
+      blurb: 'Dental practice management for Egypt, for solo doctors and multi-branch clinics, on web and mobile. Arabic-first, with a dental chart drawn as real teeth, versioned billing, payer contracts and a consent ledger. I founded it and built it, and it is now in closed beta.',
+      credits: [['Role', 'Founder'], ['Status', 'Closed beta'], ['Stack', 'TypeScript, NestJS, Prisma, Postgres (Supabase), Better Auth, React (Vite), Expo, TanStack Query, Turborepo'], ['Market', 'Egypt']],
       links: [],
       tracks: [
         { id: 'web', title: 'Dentica Web', desc: 'The practice management platform in the browser, for solo doctors and clinics.', dur: 214, lyrics: [
@@ -55,7 +55,7 @@ window.SITE = {
           'One product for the doctor working alone',
           'and for the clinic with a team.'
         ], popular: 1 },
-        { id: 'chart', title: 'A Chart That Looks Like Teeth', desc: 'The odontogram: real tooth artwork, in 2D and in a 3D jaw view.', dur: 232, popular: 6, lyrics: [
+        { id: 'chart', title: 'A Chart That Looks Like Teeth', desc: 'The odontogram: real tooth artwork, in 2D and in a 3D jaw view.', dur: 232, lyrics: [
           'A full adult dental chart,',
           'drawn as real teeth, not boxes and letters.',
           'Conditions are painted on the exact tooth and the exact surface.',
@@ -67,6 +67,15 @@ window.SITE = {
           'remove a condition and it stays in the history.',
           'Nothing clinical is ever destroyed.'
         ] },
+        { id: 'billing', title: 'Versioned Billing & Contracts', desc: 'Immutable invoice revisions, credit notes, line-level insurer split billing, yearly caps and provider cuts.', dur: 238, lyrics: [
+          'Invoices move from draft to issued as versioned revisions.',
+          'Once a payment lands, corrections are locked to credit notes.',
+          'Procedure reservations make sure nothing is billed twice.',
+          'Payer contracts split each line between the patient and the insurer, company or syndicate.',
+          'Yearly caps track by the calendar year of the visit,',
+          'with pre-approval gates, lump-sum contract payments and streamed Excel exports.',
+          'Plus each doctor\'s agreed cut recorded per clinic.'
+        ] },
         { id: 'arabic', title: 'Arabic First', desc: 'English, Modern Standard Arabic and Egyptian Arabic, right to left.', dur: 189, lyrics: [
           'Arabic first, not Arabic also.',
           'English, Modern Standard Arabic,',
@@ -77,48 +86,52 @@ window.SITE = {
         { id: 'permissions', title: 'Everyone Sees Their Job', desc: 'Granular permissions in six plain-English bundles, scopable per branch.', dur: 207, lyrics: [
           'Granular permissions,',
           'grouped into six plain-English bundles.',
-          'Front desk, clinical, diagnosis and prescribing, billing, treatments, and more.',
+          'Front desk, clinical, diagnosis and prescribing, billing, treatments, and administration.',
           'Each one can be scoped to a single branch.',
           'A receptionist can run the front desk at one branch',
           'and see nothing at another.',
           'Every permission is written for the person ticking the box.'
         ] },
-        { id: 'whatsapp', title: 'WhatsApp', desc: 'Appointment reminders queued by the server and sent from staff WhatsApp.', dur: 178, lyrics: [
+        { id: 'whatsapp', title: 'WhatsApp & Consent', desc: 'Server-queued appointment reminders sent from staff WhatsApp, backed by an append-only consent ledger.', dur: 194, lyrics: [
           'In Egypt, patients live on WhatsApp.',
-          'The server queues the appointment reminders.',
+          'The server queues the appointment reminders and alerts staff via push.',
           'Staff send them from their own WhatsApp, in one click.',
-          'No consent, no message.'
+          'Patient consent is an append-only ledger.',
+          'Withdraw consent, and WhatsApp handoffs and photo uploads stop at the API.'
         ] },
-        { id: 'library', title: 'Day One', desc: 'A curated treatment library, so no clinic starts from an empty price list.', dur: 164, lyrics: [
+        { id: 'library', title: 'Day One', desc: 'A curated, translated treatment library so no clinic starts from an empty price list.', dur: 164, lyrics: [
           'No clinic should start from an empty database.',
-          'Every new account begins with a curated treatment library.',
-          'Then makes the price list its own.'
+          'Every new account begins with a curated, translated treatment library.',
+          'Copied at bootstrap, then made its own.'
         ] },
-        { id: 'data-model', title: '41 Tables', desc: 'The data model: 41 tables, soft deletes and append-only history.', dur: 203, lyrics: [
-          'Underneath it all, a 41-table data model.',
-          'Soft deletes,',
+        { id: 'data-model', title: '71 Tables', desc: 'The multi-tenant data model: 71 tables, soft deletes and append-only history.', dur: 208, lyrics: [
+          'Underneath it all, a 71-table multi-tenant data model.',
+          'Tenancy, patients, catalog, clinical, billing, contracts and WhatsApp.',
+          'Soft-delete tombstones everywhere,',
           'so nothing a clinic records is lost by accident.',
-          'Append-only history,',
+          'Append-only history on charts, invoices and consent,',
           'so every change can be traced.'
         ] },
         { id: 'api', title: 'The API', desc: 'NestJS and Prisma on Postgres, hosted on Supabase.', dur: 192, lyrics: [
           'The API is NestJS.',
           'Prisma talks to Postgres.',
-          'Postgres lives on Supabase.'
+          'Postgres and attachment storage live on Supabase.'
         ] },
-        { id: 'auth', title: 'Sign In', desc: 'Authentication with Better Auth.', dur: 168, lyrics: [
+        { id: 'auth', title: 'Sign In', desc: 'First-party authentication at the edge with Better Auth.', dur: 168, lyrics: [
           'Who gets in, and as whom.',
-          'Sign-in runs on Better Auth.'
+          'Sign-in runs on Better Auth inside the API,',
+          'cleanly separated from domain accounts and roles.'
         ] },
-        { id: 'monorepo', title: 'One Repo', desc: 'Web, mobile and the API in one Turborepo.', dur: 175, lyrics: [
-          'Web, mobile and the API.',
+        { id: 'monorepo', title: 'One Repo', desc: 'Web, mobile, API, shared types and load tests in one Turborepo.', dur: 175, lyrics: [
+          'Web, mobile, the API, shared types and load tests.',
           'One Turborepo holds them all.'
         ] },
-        { id: 'tests', title: 'Tested at Every Layer', desc: 'Unit, API end-to-end, browser end-to-end, mobile and load tests.', dur: 221, lyrics: [
+        { id: 'tests', title: 'Tested at Every Layer', desc: '180 test files across unit, real-Postgres API e2e, Playwright browser, Jest mobile and k6 load tests.', dur: 221, lyrics: [
+          '180 test files across every layer.',
           'Unit tests with Vitest, for the logic on its own.',
           'API end-to-end tests that run against a real Postgres, not mocks.',
           'They cover sign-in, roles and permissions,',
-          'patients, appointments, charting, invoices and payments.',
+          'patients, appointments, charting, invoices, contracts and payments.',
           'Even two people accepting the same invitation at once.',
           'Playwright drives the web app in a real browser:',
           'onboarding, sessions, invoices, WhatsApp,',
@@ -128,16 +141,69 @@ window.SITE = {
           'and a breakpoint run to find where it falls over,',
           'watched live in Grafana.'
         ] },
-        { id: 'lite', title: 'Dentica Lite', desc: 'The mobile app: same platform, access shaped by permissions.', dur: 196, lyrics: [
+        { id: 'lite', title: 'Dentica Lite', desc: 'The mobile app: Arabic & RTL, web-parity odontogram with full-screen chart, and Play release config.', dur: 206, lyrics: [
           'Dentica Lite is the mobile app.',
-          'Built with Expo, on iOS and Android.',
-          'Same platform, same API, different access.',
+          'Built with Expo, for iOS and Android, with Google Play release config ready.',
+          'Same platform, same API, access shaped by permissions.',
+          'Arabic translation and full right-to-left layouts across the main screens.',
+          'Real tooth odontogram art matching the web, with a full-screen chart view.',
           'It covers the day in the chair and at the front desk:',
           'the schedule, patients, charting, invoices and payments.',
-          'What each person can do follows their permissions,',
-          'never their job title.',
           'The heavy admin stays on the web.'
         ], popular: 5 }
+      ]
+    },
+    {
+      id: 'karouz', kind: 'album', title: 'Karouz', year: 'Live', tagline: 'Arabic-first platform for a charity education program, on mobile and web.',
+      cover: { mark: 'K', logo: 'logos/karouz.svg', logoTile: true, c1: '#6e472d', c2: '#2e1a0f', pattern: 'rings' },
+      blurb: 'An Arabic-first, right-to-left platform for a charity education program, serving hundreds of students and about 20 managing staff across iOS, Android and web. Taken from stakeholder discovery through launch: cohorts, terms, lectures, attendance, homework, challenges, exams and weighted grading.',
+      credits: [['Role', 'Builder'], ['Status', 'Live'], ['Stack', 'TypeScript, Expo (React Native & Web), TanStack Query, Supabase (Postgres, RLS, Edge Functions), Cloudflare R2 & Pages, Sentry'], ['Languages', 'Arabic (RTL)']],
+      links: [],
+      tracks: [
+        { id: 'platform', title: 'Karouz', desc: 'Mobile-first Arabic RTL workspace for cohorts, terms, lectures, attendance, homework, challenges and exams.', dur: 218, popular: 3, lyrics: [
+          'About 20 admins run a charity education program for hundreds of students.',
+          'I sat with them, turned how they run it into requirements and a design direction,',
+          'and built the platform end to end.',
+          'Arabic and right-to-left first, built for phones in live sessions,',
+          'shipping to iOS, Android and Cloudflare Pages from one Expo codebase.',
+          'Cohorts, terms, subjects, sections, lectures, attendance, homework, challenges and exams,',
+          'all in one place.'
+        ] },
+        { id: 'exams', title: 'Exams & Makeup Windows', desc: 'SQL-backed exam engine with timed windows, access codes, Excel question import and makeup exams.', dur: 212, lyrics: [
+          'An exam engine written in SQL.',
+          'Timed open and close windows, with access codes.',
+          'Staff import question sheets straight from Excel.',
+          'Missed an exam? Makeup windows open after results are published,',
+          'and answer keys stay hidden until the last makeup closes.'
+        ] },
+        { id: 'attendance-grading', title: 'Attendance & Term Score', desc: 'Nightly Cairo-midnight auto-absence via pg_cron and weighted live term scoring.', dur: 204, lyrics: [
+          'Every night at Cairo midnight, pg_cron marks unmarked trainees absent.',
+          'Present is 100, late is 80, excused is 100 with a required note.',
+          'Term scores combine attendance, monthly exams, finals and assignments with bonus points.',
+          'The live score card counts only measured parts and released exams,',
+          'so nobody sees a misleading grade mid-term.'
+        ] },
+        { id: 'roles-rls', title: 'Four Roles, Enforced in SQL', desc: 'Admin, manager, leader and servant permissions enforced by Postgres RLS, plus a write audit log.', dur: 196, lyrics: [
+          'Four staff roles: admin, manager, leader and servant.',
+          'Permissions live in PostgreSQL row-level security, not just hidden buttons.',
+          'Whole-cohort leaders see the cohort; section leaders see only their section.',
+          'Every write by anyone lands in an audit log,',
+          'readable by admins only.'
+        ] },
+        { id: 'files-deploy', title: 'R2, Pages & Sentry', desc: 'Signed Cloudflare R2 uploads with in-app previews, CI deploys to Cloudflare Pages and Sentry source maps.', dur: 184, lyrics: [
+          'Files live in Cloudflare R2,',
+          'uploaded and previewed in-app through signed URLs from Supabase Edge Functions.',
+          'Every push to main runs checks, uploads source maps to Sentry,',
+          'and deploys the web build to Cloudflare Pages.'
+        ] },
+        { id: 'testing', title: '130 Test Files', desc: 'Unit, disposable Postgres/RLS & concurrency race suites, Playwright E2E and Deno edge tests.', dur: 215, lyrics: [
+          '130 test files behind it, across 46 database migrations.',
+          'Real PostgreSQL migration, RLS and concurrency race suites in disposable containers.',
+          'Synthetic migration rehearsals before touching production.',
+          'Playwright browser end-to-end tests against a fresh local Supabase stack.',
+          'And Deno integration tests for every edge function,',
+          'gated at 80% coverage.'
+        ] }
       ]
     },
     {
@@ -151,7 +217,7 @@ window.SITE = {
           'Sterling silver jewelry for women in Egypt and MENA.',
           'We started the store on WooCommerce.',
           'Then moved it to Shopify.'
-        ], popular: 4 },
+        ], popular: 6 },
         { id: 'designs', title: 'Designs', desc: 'The jewelry designs and the brand look, worked out together.', dur: 186, lyrics: [
           'The jewelry designs and the brand look.',
           'Worked out together, my cofounder and me.'
@@ -179,14 +245,14 @@ window.SITE = {
     {
       id: 'retool-bridge', kind: 'single', title: 'Retool Bridge', label: 'stackdrop', tagline: 'Run Retool Apps-as-Code locally, driven over MCP.',
       cover: { mark: 'RB', c1: '#3d4ad6', c2: '#121641', pattern: 'grid' },
-      blurb: 'Open source. Runs Retool Apps-as-Code React apps on your own machine, driven over MCP, with each session isolated in its own git worktree and read-only by default.',
+      blurb: 'Open source. Runs Retool Apps-as-Code React apps locally against live Retool resources through the Retool MCP server, with each session isolated in its own git worktree and read-only by default.',
       credits: [['Role', 'Author'], ['License', 'Open source'], ['Tests', '~90']],
       links: [],
       tracks: [
-        { id: 'bridge', title: 'Retool Bridge', desc: 'Runs Retool Apps-as-Code React apps locally, driven over MCP.', dur: 241, popular: 2, lyrics: [
+        { id: 'bridge', title: 'Retool Bridge', desc: 'Runs Retool Apps-as-Code React apps locally against live resources over the Retool MCP server.', dur: 241, popular: 4, lyrics: [
           'Retool Apps-as-Code,',
           'running on your own machine.',
-          'React apps, driven over MCP.',
+          'React apps wired to live Retool resources over the Retool MCP server.',
           'Open source, built at Stackdrop.',
           'Around 90 tests behind it.',
           'Every session gets its own git worktree.',
@@ -219,23 +285,6 @@ window.SITE = {
       ]
     },
     {
-      id: 'karouz', kind: 'single', title: 'Karouz', year: 'In progress', tagline: 'A testing platform for a charity program, for hundreds of children.',
-      cover: { mark: 'K', c1: '#e0603a', c2: '#4a1a10', pattern: 'rings' },
-      blurb: 'In progress. I am working with about 20 managing admins of a charity program to turn how they run it into requirements and a design direction, ahead of launching a testing platform for hundreds of children.',
-      credits: [['Role', 'Builder'], ['Status', 'In progress'], ['For', 'Hundreds of children, about 20 admins']],
-      links: [],
-      tracks: [
-        { id: 'discovery', title: 'Karouz', desc: 'Turning how a charity program runs into requirements and a design direction.', dur: 181, lyrics: [
-          'About 20 admins run a charity program.',
-          'I sit with them',
-          'and turn how they run it',
-          'into requirements and a design direction.',
-          'Next: a testing platform',
-          'for hundreds of children.'
-        ] }
-      ]
-    },
-    {
       id: 'knowledge-hub', kind: 'single', title: 'Knowledge Hub', tagline: 'Self-hosted, offline RAG assistant for your own documents.',
       cover: { mark: 'KH', c1: '#8a5cf6', c2: '#2a1a5c', pattern: 'dots' },
       blurb: 'A self-hosted RAG knowledge assistant. Upload your own documents and ask them questions in plain language, answered by a local DeepSeek model. Nothing leaves the machine, so it works fully offline.',
@@ -263,9 +312,9 @@ window.SITE = {
       id: 'stackdrop', kind: 'collab', with: 'stackdrop', title: 'Stackdrop', current: true,
       cover: { mark: 'SD', c1: '#f5a512', c2: '#5c3a06', pattern: 'split' },
       year: 'Apr 2024 – now',
-      role: 'Retool engineer & product owner for Wayve',
-      blurb: 'Remote-first software house headquartered in Athens. I work as a contractor across several client projects at once. The headline engagement is Wayve, where I am embedded with Fleet Operations as Retool engineer and product owner for the Fleet Systems & Insights portfolio, used across the UK, US, Germany and Japan. Primary engineer on 5+ production apps, on a Retool platform used by 70+ people. Alongside it, I build Hub Rural\'s compliance and CRM platform.',
-      credits: [['Role', 'Senior Software Engineer'], ['Terms', 'Contract'], ['Dates', 'Apr 2024 – present'], ['HQ', 'Athens, Greece']],
+      role: 'Senior full-stack engineer & product owner for Wayve',
+      blurb: 'Remote-first software house headquartered in Athens. I work as a contractor across several client projects at once. The headline engagement is Wayve (autonomous vehicles), where I am embedded with Fleet Operations as primary engineer and product owner on a portfolio of 5+ production apps for data labeling, safety and fleet operations — built with React, TypeScript, Retool, Databricks and PostgreSQL (Lakebase), used by 70+ people across the UK, US, Germany and Japan, double the start of the year. Alongside it, I build Hub Rural\'s compliance and CRM platform.',
+      credits: [['Role', 'Senior Full-Stack Engineer'], ['Terms', 'Contract'], ['Dates', 'Apr 2024 – present'], ['HQ', 'Athens, Greece']],
       links: [],
       tracks: [
         { id: 'product-owner', title: 'Product Owner', feat: 'wayve', desc: 'Embedded with Fleet Operations: from the problem to the rollout to running it live.', dur: 219, lyrics: [
@@ -280,10 +329,10 @@ window.SITE = {
           'Build it, then launch it, train people on it, and support it live.',
           'Across Fleet Ops, Safety, QA and regional leadership,',
           'in four countries and their time zones.',
-          'A junior engineer joined for about three months;',
+          'A junior engineer joined for three months;',
           'I mentored them on Retool, UI and UX, and talking to clients.',
-          'My tools were cited in the business case',
-          'for a 24-month Retool extension. It was approved.'
+          'My tools were cited in the approved business case',
+          'for a 24-month platform extension and supported the renewal of the engagement.'
         ] },
         { id: 'shift-dashboard', title: 'Shift Utilization Dashboard', feat: 'wayve', desc: 'Mockups to pilot in 27 days. Replaced Grafana for fleet ops: 30,000+ gaps classified, 600+ reports published.', dur: 236, lyrics: [
           'Shift monitoring used to live in Grafana, Slack, spreadsheets',
@@ -296,20 +345,20 @@ window.SITE = {
           'Now they reconcile to within about a point.',
           'A timeline of every shift, with gaps classified live',
           'and reviewed right there on the timeline.',
-          'Gap review is auditable: suggested reasons, and a full change history.',
-          'When a data-drift bug orphaned hundreds of classified gaps,',
+          'Gap review is auditable: automated reason suggestions, and a full change history.',
+          'When a data-drift offloading bug orphaned hundreds of classified records,',
           'I found it and repaired them.',
           'Vehicle detail. VSO tracking. Your region picked for you.',
           'Error monitoring that pings Slack before users do.',
           '216 tests behind it.',
-          'Rolled out on a fixed date in Japan, Germany, the UK and the US,',
+          'Rolled out company-wide across Japan, Germany, the UK and the US,',
           'with me live in Slack, shipping fixes and feature requests.',
           'It replaced Grafana as fleet ops\' main tool for utilisation.',
           '30+ shift leads, regional leads and field engineers.',
           '30,000+ gaps classified. 600+ reports published.',
           'Then extended for regional leadership with Ops Analytics:',
           'the same single definition of utilisation, with clear lines on who sees what.'
-        ], popular: 3 },
+        ], popular: 2 },
         { id: 'annotations-manager', title: 'Annotations Manager', feat: 'wayve', desc: 'Replaced Excel campaign tracking. Prototype in 15 days, production in 29: 18 annotators, 14 campaigns, 30,000+ runs.', dur: 224, lyrics: [
           'Annotation campaigns used to be tracked in Excel.',
           'Now managers do it in one app.',
@@ -318,45 +367,45 @@ window.SITE = {
           'Data syncs on its own.',
           'A tested prototype in 15 days. Production use in 29.',
           '18 annotators on 14 active campaigns.',
-          '30,000+ runs managed.',
+          '30,000+ runs annotated.',
           'I took it to production, set up the users,',
           'and became the first point of contact for it.'
         ] },
         { id: 'allocation', title: 'Annotations Queue', feat: 'wayve', desc: 'A focused queue for annotators, prioritised so work cannot be cherry-picked.', dur: 198, lyrics: [
           'A focused queue for each annotator.',
           'Ask for work, and it is assigned automatically.',
-          'Conflict guards, so nothing is ever assigned twice.',
+          'Concurrency guards, so nothing is ever assigned twice.',
           'Work arrives in priority order,',
           'so nobody cherry-picks the easy ones.',
           'Comments on every disengagement.',
           'At local midnight in each geography, the day is swept and flushed.',
           'US, UK, Japan, Germany.'
         ] },
-        { id: 'etl', title: 'Annotations Reporting', feat: 'wayve', desc: 'Databricks synced into Lakebase, with daily incremental reporting pipelines. I introduced Lakebase to the team.', dur: 211, lyrics: [
+        { id: 'etl', title: 'Annotations Reporting', feat: 'wayve', desc: 'Databricks synced into Lakebase, with daily incremental ETL pipelines. I introduced Lakebase to the team.', dur: 211, lyrics: [
           'Not stopping at the first version.',
           'Databricks syncs into Lakebase.',
           'Annotation data moves back into Delta,',
-          'with daily incremental reporting pipelines.',
+          'with daily incremental ETL pipelines for reporting.',
           'Reporting and QA built on top.',
-          'I introduced Lakebase to the team,',
-          'to replace analytics databases misused for transactional work.'
+          'I introduced Lakebase (PostgreSQL) to the team,',
+          'for transactional workloads that had been running on analytics databases.'
         ] },
         { id: 'turnaround', title: 'Not the Annotators', feat: 'wayve', desc: 'A year of turnaround data showed missing tagging, not slow annotators, explained the low completion rate.', dur: 193, lyrics: [
-          'I built the platform to capture everything:',
-          'assignment logic, comments, blocks and notes.',
+          'I designed the platform\'s data model to capture everything:',
+          'assignments, comments, blocks and notes.',
           'So there was a year of turnaround data to read.',
           'The completion rate looked low.',
           'It was not slow annotators.',
           'It was missing tagging.',
-          'So the team moved to the measure that holds up.'
+          'So the team moved to a reliable metric.'
         ] },
         { id: 'sci', title: 'Safety-Critical Interventions', feat: 'wayve', desc: 'Connects the topline safety numbers to each intervention log and its AV video, across time zones.', dur: 203, lyrics: [
           'Safety numbers at the top.',
           'Click one, and you are in the individual intervention log.',
-          'Click again, and you are watching the AV video, right there.',
-          'By vehicle. By time bucket. In every time zone. Exportable.',
+          'Click again, and you are watching the embedded AV video, right there.',
+          'By vehicle. By time bucket. Multi-timezone support. Exportable.',
           'Shipped soon after I joined.',
-          'Then vehicle safety operator metrics,',
+          'Then vehicle safety operator (VSO) metrics,',
           'co-delivered with operational excellence, the people team and the shift leads.'
         ] },
         { id: 'escalations', title: 'Escalations, Routed', feat: 'wayve', desc: 'Automated about 350 escalation requests a week, and routed incidents to the people on shift.', dur: 188, lyrics: [
@@ -458,15 +507,15 @@ window.SITE = {
       id: 'spare', kind: 'collab', with: 'spare', title: 'Spare',
       cover: { mark: 'S', c1: '#16b3c9', c2: '#0b3d5c', pattern: 'split' },
       year: 'Sep 2022 – Mar 2024',
-      blurb: 'Spare, Schools Made Smarter. My first job, before Stackdrop: building features end to end, from the MySQL schema through the Node.js APIs to the Angular front end.',
+      blurb: 'Spare, Schools Made Smarter. My first job, before Stackdrop: building features end to end, from the MySQL schema through the Node.js REST APIs to the Angular front end.',
       credits: [['Role', 'Software Engineer'], ['Dates', 'Sep 2022 – Mar 2024'], ['Location', 'Remote'], ['Came before', 'Stackdrop']],
       links: [],
       tracks: [
-        { id: 'features', title: 'End to End', desc: 'Features from the MySQL schema through Node.js APIs and tests to Angular.', dur: 214, lyrics: [
+        { id: 'features', title: 'End to End', desc: 'Features from the MySQL schema through Node.js REST APIs and automated tests to Angular.', dur: 214, lyrics: [
           'Features, end to end.',
           'The MySQL schema.',
-          'The Node.js APIs.',
-          'The tests.',
+          'The Node.js REST APIs.',
+          'The automated tests.',
           'The Angular components.'
         ] },
         { id: 'big-deal', title: 'The Big Deal', desc: 'Work that supported closing one of the company\'s largest client deals.', dur: 197, lyrics: [
