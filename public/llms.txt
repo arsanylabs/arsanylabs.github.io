@@ -11,12 +11,12 @@
 
 ## Pages
 
-- [Formal résumé PDF](https://portfolio.arsanylabs.workers.dev/resume.pdf)
-- [Markdown résumé](https://portfolio.arsanylabs.workers.dev/resume.md)
+- [Formal résumé PDF](https://arsanylabs.github.io/resume.pdf)
+- [Markdown résumé](https://arsanylabs.github.io/resume.md)
 
-- [Résumé](https://portfolio.arsanylabs.workers.dev/resume): full work history and projects as plain HTML
-- [Full text](https://portfolio.arsanylabs.workers.dev/llms-full.txt): everything on the site as Markdown
-- [Interactive portfolio](https://portfolio.arsanylabs.workers.dev/): Long Play, a scrolling portfolio with six project records
+- [Résumé](https://arsanylabs.github.io/resume): full work history and projects as plain HTML
+- [Full text](https://arsanylabs.github.io/llms-full.txt): everything on the site as Markdown
+- [Interactive portfolio](https://arsanylabs.github.io/): Long Play, a scrolling portfolio with six project records
 
 ## Experience
 

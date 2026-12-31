@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio.arsanylabs.workers.dev/sitemap.xml
+Sitemap: https://arsanylabs.github.io/sitemap.xml

@@ -12,7 +12,7 @@ const ctx = { window: {} };
 vm.runInNewContext(readFileSync(root + 'data.js', 'utf8'), ctx);
 const { companies, releases } = ctx.window.SITE;
 
-const BASE = 'https://portfolio.arsanylabs.workers.dev';
+const BASE = 'https://arsanylabs.github.io';
 const PERSON = {
   name: 'Arsany Milad',
   title: 'Senior Full-Stack Engineer',
