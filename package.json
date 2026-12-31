@@ -3,8 +3,8 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs && wrangler dev",
-    "deploy": "node scripts/build.mjs && wrangler deploy"
+    "dev": "node scripts/build.mjs && npx --yes serve public",
+    "deploy:redirect": "wrangler deploy"
   },
   "devDependencies": {
     "pdfkit": "^0.21.0",

@@ -1,8 +1,7 @@
 {
+  // Only the redirect from the old address. The site itself is published by .github/workflows/pages.yml.
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "portfolio",
-  "compatibility_date": "2026-10-01",
-  "assets": {
-    "directory": "./public"
-  }
+  "main": "cloudflare/redirect.js",
+  "compatibility_date": "2026-10-01"
 }

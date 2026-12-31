@@ -4,7 +4,7 @@
     {
       "name": "site",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["wrangler", "dev", "--port", "8788"],
+      "runtimeArgs": ["--yes", "serve", "-l", "8788", "public"],
       "port": 8788
     }
   ]

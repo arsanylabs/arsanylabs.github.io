@@ -1,6 +1,6 @@
 /* Generates the crawlable side of the site from public/data.js:
    the résumé page, Markdown and PDF, llms.txt, llms-full.txt, sitemap.xml, robots.txt,
-   and the JSON-LD block in index.html. Run before every deploy (npm run deploy does). */
+   and the JSON-LD block in index.html. The GitHub Pages workflow runs this on every push. */
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -94,17 +94,17 @@ const resume = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${PERSON.name} · Résumé · ${PERSON.title}</title>
 <meta name="description" content="${esc(cv.summary)}">
-<link rel="canonical" href="${BASE}/resume">
+<link rel="canonical" href="${BASE}/resume.html">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="${PERSON.name} · Résumé">
 <meta property="og:description" content="${esc(cv.summary)}">
-<meta property="og:url" content="${BASE}/resume">
+<meta property="og:url" content="${BASE}/resume.html">
 <meta property="og:image" content="${BASE}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="/resume.md">
-<script type="application/ld+json">${JSON.stringify(jsonld('/resume'))}</script>
+<script type="application/ld+json">${JSON.stringify(jsonld('/resume.html'))}</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1ebdb;color:#102333;font:17px/1.55 Arial,sans-serif}
@@ -170,7 +170,7 @@ writeFileSync(root + 'llms.txt', `${llmsHead}
 - [Formal résumé PDF](${BASE}/resume.pdf)
 - [Markdown résumé](${BASE}/resume.md)
 
-- [Résumé](${BASE}/resume): full work history and projects as plain HTML
+- [Résumé](${BASE}/resume.html): full work history and projects as plain HTML
 - [Full text](${BASE}/llms-full.txt): everything on the site as Markdown
 - [Interactive portfolio](${BASE}/): Long Play, a scrolling portfolio with six project records
 
@@ -206,7 +206,7 @@ await writeResume(root + 'resume.pdf', PERSON, cv, contacts, blocks);
 /* ---------- sitemap / robots ---------- */
 writeFileSync(root + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/resume', '/llms.txt', '/llms-full.txt'].map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${['/', '/resume.html', '/llms.txt', '/llms-full.txt'].map(p => `  <url><loc>${BASE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 writeFileSync(root + 'robots.txt', `User-agent: *
