@@ -30,7 +30,7 @@ section{display:grid;grid-template-columns:56% 44%;padding:0 5%;background:var(-
 aside{height:calc(100svh - 68px);position:sticky;top:68px;display:grid;align-content:center;z-index:1;background:inherit}
 .stage{position:relative;width:min(96%,100svh);aspect-ratio:1.54;container-type:inline-size;margin:auto}
 .disc{position:absolute;width:64%;aspect-ratio:1;right:0;top:1%;border-radius:50%;background:repeating-radial-gradient(circle,#0004 0 1px,transparent 1px 3px),repeating-conic-gradient(#101012,#343338 11deg,#141414 28deg,#0b0a0a 54deg,#414046 72deg,#111 90deg);box-shadow:4px 10px 13px #20100044;display:grid;place-items:center;transform:translateX(var(--slide,-23%)) rotate(var(--turn,0deg))}.label{width:36%;aspect-ratio:1;background:var(--color);border-radius:50%;display:grid;place-items:center;font:bold 2cqw Arial;animation:spin 5s linear infinite paused}.label:before{content:"AM   ✳   33⅓"}.label:after{content:"STEREO"}.label i{background:#ede5cb;border-radius:50%;width:2cqw;height:2cqw}.playing .active .label{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
-svg{position:absolute;width:65%;background:var(--color);box-shadow:4px 9px 19px #24180c45;transform-origin:left bottom;transform:rotate(var(--tilt,-3deg))}.meta{width:95%;margin:26px auto 0}article{min-height:74svh;display:flex;flex-direction:column;justify-content:center;padding:38px 0 38px 9%;position:relative}article:first-child{min-height:calc(100svh - 68px)}h2,h3{margin:16px 0;letter-spacing:-.075em;font:bold clamp(46px,5.8vw,108px)/.96 Arial;letter-spacing:-.075em}h3{font:italic clamp(38px,4.5vw,90px)/1 Georgia;letter-spacing:-.045em}p{font-size:clamp(18px,1.65vw,30px);line-height:1.4;max-width:34ch;margin:8px 0}article small{border-top:1px solid;padding-top:12px}article strong{margin-top:30px;font-size:14px}footer{padding:32px 5%}a{color:inherit}section:first-of-type{--bg:#f1ebdb}
+aside svg{position:absolute;width:65%;background:var(--color);box-shadow:4px 9px 19px #24180c45;transform-origin:left bottom;transform:rotate(var(--tilt,-3deg))}.meta{width:95%;margin:26px auto 0}article{min-height:74svh;display:flex;flex-direction:column;justify-content:center;padding:38px 0 38px 9%;position:relative}article:first-child{min-height:calc(100svh - 68px)}h2,h3{margin:16px 0;letter-spacing:-.075em;font:bold clamp(46px,5.8vw,108px)/.96 Arial;letter-spacing:-.075em}h3{font:italic clamp(38px,4.5vw,90px)/1 Georgia;letter-spacing:-.045em}p{font-size:clamp(18px,1.65vw,30px);line-height:1.4;max-width:34ch;margin:8px 0}article small{border-top:1px solid;padding-top:12px}article strong{margin-top:30px;font-size:14px}footer{padding:32px 5%}a{color:inherit}section:first-of-type{--bg:#f1ebdb}
 @media(max-width:780px){section{display:block}header{height:58px}header small{display:none}aside{height:44svh;top:58px}.stage{width:min(86%,54svh)}.meta{margin-top:16px}article,article:first-child{min-height:54svh;padding:26px 0 60px}article:first-child{min-height:calc(56svh - 58px)}h2{font-size:clamp(38px,10vw,64px)}small,button,.meta,footer{font-size:10px}article strong{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transform:none!important}}
 
@@ -47,10 +47,31 @@ section:nth-of-type(4){--bg:#f3e5c9}section:nth-of-type(5){--bg:#e7edc8}section:
 @media(max-width:780px){.intro,.end{grid-template-columns:1fr;gap:30px;padding:36px 6%}figure{grid-row:1;width:60%;margin:auto}h1{font-size:14vw;line-height:.95;margin:12px 0 18px}h1 br{display:none}header{gap:6px}header b{font-size:16px}header button{padding:11px 9px}nav{font-size:14px;margin-top:16px}.intro{min-height:0}aside{height:min(42svh,70vw)}article,article:first-child{min-height:48svh}:root{scroll-padding-top:58px}}
 @media(max-height:480px){aside{position:relative;top:auto}section{display:block}.stage{width:60%}}
 figure{overflow:hidden}figure img{transform:scale(1.42);transform-origin:52% 27%}
-.end a.song{display:inline;padding:0;border:0;text-decoration:underline;text-underline-offset:4px}
-#tube{position:fixed;right:16px;bottom:16px;z-index:6;width:min(356px,calc(100vw - 32px));height:200px;background:#000;box-shadow:4px 6px 22px #0006}#tube[hidden]{display:none}#tube iframe{display:block;border:0}@media(max-width:780px){#tube{width:240px}}</style>
-</head><body>
-<header><b><a href="#">AM ✳ 33⅓</a></b><small>Software engineer &nbsp; / &nbsp; Alexandria</small><a href="/resume.html">Résumé ↗</a><button id="play">▶ Play soundtrack</button></header>
+.soundtrack-credit{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:32px 5%;background:#102333;color:#ffbf91;font:bold 11px monospace;letter-spacing:.06em;text-transform:uppercase}
+.soundtrack-credit a{font:italic 21px Georgia;color:#f6edd9;text-transform:none;letter-spacing:normal;text-underline-offset:4px}
+@media(max-width:520px){.soundtrack-credit{flex-direction:column}}
+@media(max-width:380px){footer{display:grid;grid-template-columns:1fr auto;gap:14px}footer a:first-child{grid-column:1}}
+header b a{display:flex;align-items:center;gap:8px;font:bold 19px Arial;letter-spacing:-.05em;white-space:nowrap}
+.avatar{width:40px;height:44px}
+.playing .avatar g{animation:groove 1.2s steps(2,end) infinite;transform-origin:10px 16px}
+@keyframes groove{0%,100%{transform:rotate(-7deg)}25%,75%{transform:translateY(2px)}50%{transform:rotate(7deg)}}
+@media(max-width:850px){header small{display:none}}
+@media(max-width:480px){header b a{font-size:16px;gap:4px}.avatar{width:30px;height:33px}}
+@media(max-width:365px){header{padding:0 2%}header button{letter-spacing:0;padding-inline:6px}header b a{font-size:14px}}
+</style></head><body>
+<header><b><a href="#"><svg class="avatar" viewBox="0 0 20 22" aria-hidden="true" shape-rendering="crispEdges">
+<path fill="#1c1916" d="M2 22v-3h3v-2h10v2h3v3z"/>
+<path fill="#fffaf0" d="M6 18h8v2h-2v2H8v-2H6z"/>
+<g fill="#211915">
+<path d="M3 13V6h1V4h2V3h8v1h2v2h1v7h-1v2h-2v2h-2v1H8v-1H6v-2H4v-2z"/>
+<path fill="#da8855" d="M5 12V8h1V6h3v1h5v1h1v5h-2v-1H7v1H5z"/>
+<path fill="#ffbc80" d="M6 8h8v4H6z"/>
+<path d="M4 8h5v1h2V8h5v1h-1v3h-4v-2H9v2H5V9H4z"/>
+<path fill="#ffcf9b" d="M6 9h2v2H6zm6 0h2v2h-2z"/>
+<path d="M7 10h1v1H7zm5 0h1v1h-1z"/>
+<path fill="#fffaf0" d="M8 14h4v1H8z"/>
+<path fill="#ff522c" d="M1 13V8h1V5h1V3h2V2h10v1h2v2h1v3h1v5h-3V8h1V6h-1V4h-2V3H6v1H4v2H3v2h1v5z"/>
+</g></svg>Arsany Milad</a></b><small>Software engineer &nbsp; / &nbsp; Alexandria</small><a href="/resume.html">Résumé ↗</a><button id="play">▶ Play soundtrack</button></header>
 <div class="intro"><div><small>Alexandria, Egypt · Selected recordings</small><h1>Arsany <br>Milad</h1><p>I’m a senior full-stack engineer. I’ve shipped software and silver jewelry.</p>
 <nav><a href="#wayve">01　Wayve</a><a href="#dentica">02　Dentica</a><a href="#viorette">03　Viorette</a><a href="#karouz">04　Karouz</a><a href="#marathon">05　Marathon</a><a href="#retool">06　Retool Bridge</a></nav></div>
 <figure><img width="480" style="height:auto" src="/img/cover.png" alt="Arsany Milad"></figure></div>
@@ -75,10 +96,11 @@ figure{overflow:hidden}figure img{transform:scale(1.42);transform-origin:52% 27%
 <article><small>06 / Retool Bridge · Stackdrop</small><h2>I wanted to run Retool locally.</h2><p>So I built a bridge between a local React app and live Retool resources through the Retool MCP server.</p><details><summary>How do I keep experiments separate?</summary><p>Every session gets its own Git worktree. The bridge starts read-only. Writes to Retool require explicit permission.</p></details></article></div></section>
 <div class="end" id="credits"><div><small>From the vault</small><h3>Knowledge Hub</h3><p>Ask your documents a question. A local DeepSeek model answers without sending the files anywhere.</p><a href="https://github.com/arsanylabs/Knowledge-hub">Explore the source ↗</a>
 <details><summary>Bonus track · On repeat</summary><p>Kendrick Lamar, Abyusif and Lege-Cy. I like going back through a song until I understand what the artist was getting at.</p></details>
-<details><summary>About the soundtrack</summary><p><a class="song" href="https://www.youtube.com/watch?v=YsOpzN9lfiE"><span lang="ar">شبابيك</span> · Shababeek ↗</a> by Mohamed Mounir, from his 1981 album, played from his official YouTube channel. If YouTube can’t load, you’ll hear an original groove written for this site. Also on <a class="song" href="https://music.apple.com/us/album/shababeek/1821737042?i=1821737515">Apple Music ↗</a>.</p></details></div>
+</div>
 <div><small>Credits / Alexandria, Egypt</small><h3>Arsany Milad</h3><p>Senior Full-Stack Engineer at Stackdrop. Previously at Spare. Computer Science, Alexandria University.</p><a href="https://www.linkedin.com/in/arsany-milad">Get in touch on LinkedIn ↗</a><a href="/resume.html">Full résumé ↗</a></div></div>
+<div class="soundtrack-credit">Soundtrack <a href="https://www.youtube.com/watch?v=YsOpzN9lfiE"><span lang="ar">شبابيك</span> · Shababeek ↗</a> Mohamed Mounir</div>
 <footer>Arsany Milad / Long Play <a href="https://github.com/arsanylabs">GitHub ↗</a><a href="#">Back to top ↑</a></footer>
-<div id="tube" hidden><div id="tube-player"></div></div>
+<audio id="soundtrack" preload="none" src="shababek.mp3"></audio>
 <script>
 const $=s=>document.querySelector(s),tabs=['Wayve','Dentica','Viorette','Karouz','Marathon','Retool Bridge'].map(textContent=>({textContent})),sections=[...document.querySelectorAll('section')]
 sections.forEach((s,i)=>{s.id=['wayve','dentica','viorette','karouz','marathon','retool'][i];let a=document.createElement('a');a.href='#'+s.id;a.textContent=' ↗';a.setAttribute('aria-label','Link to '+s.id);s.querySelector('small').append(a)})
@@ -87,7 +109,6 @@ const tracks=[
 ['#72b9ff','Dentica · Founder','Every tooth has a history.',78,[45,48,40,43],'I wanted a dentist to be able to point at a tooth and see what happened there. So I built the chart around real tooth shapes.','Corrections leave a trail. The original record stays intact.'],
 ['#ffaac9','Viorette · Cofounder','300 orders a month. We broke even.',108,[41,45,48,43],'My cofounder and I designed silver jewelry, ran the store, bought ads and packed orders. We started on WooCommerce and moved to Shopify.','After a year I left to start Dentica.']]
 tracks.push(['#eab251','','',84,[38,45,43,41]],['#c3eb45','','',116,[40,43,45,47]],['#b39aff','','',88,[43,38,41,36]])
-let id=0,ctx,timer,next,step=0,playing=false
 sections.forEach((section,i)=>{
 let aside=section.querySelector('aside')
 aside.innerHTML='<div class="stage"><div class="disc"><div class="label"><i></i></div></div><svg viewBox="0 0 500 500" role="img" aria-label="'+tabs[i].textContent+' album artwork"></svg></div><div class="meta"><span>AM–00'+(i+1)+' / '+tabs[i].textContent+'</span><span>'+tracks[i][3]+' BPM · Stereo</span></div>'
@@ -113,81 +134,27 @@ s.style.setProperty('--turn',p*420+'deg')
 s.style.setProperty('--tilt',(-4+5*p)+'deg')
 let active=rect.top<h*.43&&rect.bottom>=h*.43
 s.classList.toggle('active',active)
-if(active){if(id!==i){id=i;step=0}document.body.style.setProperty('--accent',tracks[i][0])}
+if(active){document.body.style.setProperty('--accent',tracks[i][0])}
 })
 document.body.style.setProperty('--done',100*scrollY/Math.max(1,document.documentElement.scrollHeight-h)+'%')
 }
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update()
-/* Original soundtrack: early-80s Egyptian jazz-funk, all synthesized. Eight bars per project:
-   lead call (1-4), darbuka and claps (5-6), lead answer (7-8). */
-const keysOf=[2,9,9,2,4,2],minor=[0,2,3,5,7,8,10],penta=[0,3,5,7,10]
-// Lead lines, one per project: [step, pentatonic degree, length in steps]
-const calls=[
-[[2,2,2],[4,3,3],[8,4,2],[11,3,5],[20,1,2],[22,2,2],[24,0,7],[34,3,2],[36,5,4],[41,4,2],[44,3,3],[50,2,2],[53,1,2],[56,0,7]],
-[[0,5,6],[8,4,2],[11,3,8],[24,2,2],[27,3,5],[36,4,6],[44,2,3],[48,1,4],[54,0,9]],
-[[2,0,2],[4,2,2],[6,3,2],[9,5,4],[16,4,2],[18,3,2],[21,2,5],[34,2,2],[36,3,2],[38,5,2],[41,6,4],[48,5,2],[51,3,2],[54,2,7]],
-[[4,3,6],[12,2,2],[14,3,2],[16,4,8],[28,3,2],[30,2,2],[32,1,7],[42,2,2],[44,0,3],[49,-1,3],[54,0,9]],
-[[0,3,2],[3,3,2],[6,5,3],[11,4,2],[14,3,3],[20,2,2],[23,3,2],[26,0,5],[34,5,2],[37,6,2],[40,5,3],[46,3,2],[50,4,2],[53,2,2],[56,3,6]],
-[[2,4,4],[8,3,2],[10,2,5],[20,0,2],[22,1,2],[25,2,6],[36,3,3],[41,2,2],[44,0,4],[52,1,2],[54,0,8]]]
-const answers=[[[2,5,3],[7,4,2],[10,3,4],[18,2,2],[21,1,2],[24,0,8]],[[0,3,5],[8,2,3],[14,1,3],[20,0,9]],[[2,6,2],[4,5,3],[9,3,2],[12,2,4],[18,3,2],[21,2,2],[24,0,7]],[[0,4,4],[6,3,3],[12,1,4],[20,-1,3],[24,0,8]],[[0,6,2],[3,5,2],[6,3,3],[12,5,3],[17,3,2],[20,2,2],[24,0,6]],[[2,3,4],[9,2,3],[14,1,3],[20,-1,3],[24,0,8]]]
-const basslines=[[[0,0],[3,0],[6,12],[8,0],[10,7],[11,12],[14,10]],[[0,0],[5,7],[7,12],[8,0],[11,10],[13,7]]]
-let rig
-const hz=n=>440*2**((n-69)/12)
-function build(){
-let mix=ctx.createDynamicsCompressor(),out=ctx.createGain(),echo=ctx.createDelay(1),tone=ctx.createBiquadFilter(),back=ctx.createGain(),noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=noise.getChannelData(0)
-for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1
-mix.threshold.value=-18;mix.ratio.value=3;out.gain.value=1.15;echo.delayTime.value=.33;tone.type='lowpass';tone.frequency.value=2000;back.gain.value=.34
-mix.connect(out).connect(ctx.destination);echo.connect(tone).connect(mix);tone.connect(back).connect(echo)
-rig={ctx,mix,echo,noise}}
-function shape(t,d,v,attack,send,pan=0){
-let g=ctx.createGain(),p=ctx.createStereoPanner();p.pan.value=pan;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(p).connect(rig.mix)
-if(send){let e=ctx.createGain();e.gain.value=send;p.connect(e).connect(rig.echo)}return g}
-function drum(t,f,end,d,v,pan){let o=ctx.createOscillator();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d*.6);o.connect(shape(t,d,v,.003,0,pan));o.start(t);o.stop(t+d+.02)}
-function hiss(t,type,f,q,d,v,pan,send){let n=ctx.createBufferSource(),b=ctx.createBiquadFilter();n.buffer=rig.noise;b.type=type;b.frequency.value=f;b.Q.value=q;n.connect(b).connect(shape(t,d,v,.002,send,pan));n.start(t,Math.random()*.6);n.stop(t+d+.02)}
-function bass(t,n,d){let o=ctx.createOscillator(),b=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz(n);b.type='lowpass';b.Q.value=5;b.frequency.setValueAtTime(900,t);b.frequency.exponentialRampToValueAtTime(220,t+.16);o.connect(b).connect(shape(t,d,.3,.006));o.start(t);o.stop(t+d+.02)}
-function piano(t,n,d,v,pan){let o=ctx.createOscillator(),m=ctx.createOscillator(),i=ctx.createGain(),f=hz(n);o.frequency.value=f;m.frequency.value=f*2;i.gain.setValueAtTime(f*1.1,t);i.gain.exponentialRampToValueAtTime(f*.08,t+.35);m.connect(i).connect(o.frequency);o.connect(shape(t,d,v,.005,.18,pan));o.start(t);m.start(t);o.stop(t+d+.02);m.stop(t+d+.02)}
-function lead(t,n,d){let g=shape(t,d+.12,.13,.03,.4,.12),b=ctx.createBiquadFilter(),v=ctx.createOscillator(),w=ctx.createGain(),f=hz(n);b.type='lowpass';b.frequency.value=1900;b.Q.value=1.2;b.connect(g);v.frequency.value=5.4;w.gain.setValueAtTime(0,t);w.gain.linearRampToValueAtTime(f*.009,t+d);v.connect(w)
-for(let [type,cents] of [['square',-5],['sawtooth',6]]){let o=ctx.createOscillator();o.type=type;o.detune.value=cents;o.frequency.setValueAtTime(f*.965,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);w.connect(o.frequency);o.connect(b);o.start(t);o.stop(t+d+.15)}
-v.start(t);v.stop(t+d+.15)}
-function beat(t,at,i){
-let s=at%16,bar=at>>4,r=tracks[i][4][bar%4],six=15/tracks[i][3],key=keysOf[i],open=bar===4||bar===5,has=(...a)=>a.includes(s)
-if(s%2)t+=six*.16
-if(has(0,10)||(s===7&&bar%2))drum(t,130,44,.24,.5,0)
-if(has(4,12)&&!open){hiss(t,'bandpass',1900,.7,.15,.26,0,.06);drum(t,210,150,.09,.14,0)}
-if(s%2===0)hiss(t,'highpass',7800,.7,s===14?.16:.045,s%4?.075:.045,.25)
-// Darbuka, maqsoum: dum tek - tek dum - tek -
-if(has(0,8))drum(t,165,88,.28,open?.4:.24,-.3)
-if(has(2,6,12))hiss(t,'bandpass',2700,2.4,.07,open?.6:.36,-.3,.1)
-if(has(3,7,10,14,15)&&(open||s!==15))hiss(t,'bandpass',4100,3,.035,open?.3:.15,-.42)
-if(open&&has(4,7,12))for(let k of [0,.012,.024])hiss(t+k,'bandpass',1250,1.3,.09,.24,.35,.16)
-for(let [at,up] of basslines[i%2])if(at===s)bass(t,r+up-(r+up>52?12:0),six*(s?1.7:2.6))
-if(s===0||has(...(i%2?[6,11]:[3,10]))){let k=minor.indexOf((r-key+120)%12);[0,2,4,6].forEach((x,j)=>{let q=k+x,n=minor[q%7]-minor[k]+12*Math.floor(q/7);piano(t,r+24+n-(j===3?12:0),s?six*1.8:six*5,s?.05:.062,(j-1.5)*.2)})}
-let line=bar<4?calls[i]:bar>5?answers[i]:[],pos=bar<4?at:at-96
-for(let [at,deg,len] of line)if(at===pos)lead(t,(key>7?57:60)+key+penta[(deg+5)%5]+12*Math.floor(deg/5),len*six*.95)}
-function schedule(){
-if(rig?.ctx!==ctx)build()
-if(next<ctx.currentTime)next=ctx.currentTime+.02
-while(next<ctx.currentTime+.14){beat(next,step,id);step=(step+1)%128;next+=15/tracks[id][3]}}
-function mark(on){playing=on;document.body.classList.toggle('playing',on);$('#play').textContent=on?'Ⅱ Pause soundtrack':'▶ Play soundtrack'}
-async function groove(){try{ctx??=new AudioContext();if(!playing){await ctx.resume();next=ctx.currentTime+.03;schedule();timer=setInterval(schedule,35);mark(true)}else{clearInterval(timer);await ctx.suspend();mark(false)}}catch{$('#play').textContent='Audio unavailable'}}
-/* Shababeek from the artist's official YouTube channel, starting at 2:30.
-   YouTube loads only after a click. If it fails, the groove above plays instead. */
-const START=150
-let yt,ytState='idle',ended=false
-function ytFail(){if(ytState==='failed')return;ytState='failed';clearTimeout(timer);$('#tube').hidden=true;try{yt?.destroy()}catch{}mark(false);groove()}
-function ytLoad(){
-ytState='loading';$('#tube').hidden=false;$('#play').textContent='Loading…';timer=setTimeout(ytFail,10000)
-window.onYouTubeIframeAPIReady=()=>{if(ytState!=='loading')return
-yt=new YT.Player('tube-player',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',videoId:'YsOpzN9lfiE',playerVars:{start:START,playsinline:1,rel:0},events:{
-onReady(){if(ytState!=='loading')return;clearTimeout(timer);ytState='ready';mark(false);yt.playVideo()},
-onError:ytFail,
-onStateChange({data}){if(ytState!=='ready')return;if(data===1)mark(true);if(data===2)mark(false);if(data===0){ended=true;mark(false);$('#tube').hidden=true}}}})}
-let api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=ytFail;document.head.append(api)}
-$('#play').onclick=()=>{
-if(ytState==='failed')return groove()
-if(ytState==='idle')return ytLoad()
-if(ytState==='loading')return
-if(playing){yt.pauseVideo();$('#tube').hidden=true;return}
-$('#tube').hidden=false;if(ended){ended=false;yt.seekTo(START,true)}yt.playVideo()}
+const audio=$('#soundtrack'), play=$('#play')
+function mark(on){
+  document.body.classList.toggle('playing',on)
+  play.textContent=on?'Ⅱ Pause soundtrack':'▶ Play soundtrack'
+}
+audio.onplaying=()=>mark(true)
+audio.onpause=audio.onended=()=>mark(false)
+play.onclick=async()=>{
+  if(!audio.paused)return audio.pause()
+  play.textContent='Loading…'
+  try{await audio.play()}
+  catch(error){
+    if(error.name==='AbortError')return
+    mark(false)
+    play.textContent='▶ Retry soundtrack'
+  }
+}
 </script>
 </body></html>
